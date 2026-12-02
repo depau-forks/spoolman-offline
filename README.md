@@ -14,12 +14,22 @@ Not supported: adding or editing spools while offline.
 
 ## Install
 
-SSH into the printer and run, while nothing is printing:
+SSH into the printer and run, while nothing is printing. On a Creality printer:
 
 ```sh
 git clone https://github.com/jigurdas/spoolman-offline.git /usr/data/spoolman-offline
 sh /usr/data/spoolman-offline/install.sh
 ```
+
+On RatOS and other Klipper hosts with `~/printer_data` and `~/moonraker`, as the
+user that runs Moonraker:
+
+```sh
+git clone https://github.com/jigurdas/spoolman-offline.git ~/spoolman-offline
+sh ~/spoolman-offline/install.sh
+```
+
+Other locations can be given with `CONFIG_DIR` and `MOONRAKER_DIR`.
 
 A git checkout is also registered with Moonraker's update manager. Note that the
 spool list shown by GuppyScreen is only re-read when the screen connects, a

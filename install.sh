@@ -2,8 +2,14 @@
 # Installs the spoolman_offline Moonraker component on the printer.
 set -eu
 
-CONFIG_DIR="${CONFIG_DIR:-/usr/data/printer_data/config}"
-MOONRAKER_DIR="${MOONRAKER_DIR:-/usr/data/moonraker/moonraker}"
+# Creality keeps everything under /usr/data, other Klipper hosts (RatOS) under $HOME
+if [ -d /usr/data/printer_data ]; then
+    CONFIG_DIR="${CONFIG_DIR:-/usr/data/printer_data/config}"
+    MOONRAKER_DIR="${MOONRAKER_DIR:-/usr/data/moonraker/moonraker}"
+else
+    CONFIG_DIR="${CONFIG_DIR:-$HOME/printer_data/config}"
+    MOONRAKER_DIR="${MOONRAKER_DIR:-$HOME/moonraker}"
+fi
 API="${API:-http://127.0.0.1:7125}"
 SELF_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 CONF="$CONFIG_DIR/moonraker.conf"
@@ -62,6 +68,8 @@ if [ -x "$INIT" ]; then
         sleep 1
     done
     "$INIT" start
+elif command -v systemctl >/dev/null 2>&1; then
+    sudo systemctl restart moonraker
 else
     echo "Restart Moonraker manually"
 fi
